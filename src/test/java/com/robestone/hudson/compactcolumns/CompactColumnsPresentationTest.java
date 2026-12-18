@@ -77,11 +77,12 @@ class CompactColumnsPresentationTest {
         HtmlPage page = j.createWebClient().goTo("view/testView/");
 
         List<HtmlAnchor> links = page.getAnchors().stream()
-                .filter(a -> a.getHrefAttribute().endsWith("/proj1/") && a.hasAttribute("tooltip"))
+                .filter(a -> a.getHrefAttribute().endsWith("/proj1/") && a.hasAttribute("data-html-tooltip"))
                 .collect(Collectors.toList());
         assertThat(links).hasSize(2);
         for (HtmlAnchor link : links) {
-            String tooltip = link.getAttribute("tooltip");
+            assertThat(link.hasAttribute("tooltip")).isFalse();
+            String tooltip = link.getAttribute("data-html-tooltip");
             // The default formatter just escapes all HTML
             assertThat(tooltip).doesNotContain("<i");
             assertThat(tooltip).startsWith("&lt;i");
